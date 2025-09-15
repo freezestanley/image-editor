@@ -128,6 +128,314 @@
   opacity: 0.5;
 }
 
+/* Toolbar control groups with tick marks */
+.toolbar-control-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-width: 160px;
+  padding: 0 12px;
+}
+
+.toolbar-label {
+  font-size: 12px;
+  color: var(--text-primary);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.slider-container {
+  width: 100%;
+  position: relative;
+}
+
+.slider-wrapper {
+  position: relative;
+  height: 20px;
+  display: flex;
+  align-items: center;
+}
+
+.modern-slider {
+  width: 100%;
+  height: 4px;
+  background: transparent;
+  outline: none;
+  appearance: none;
+  position: relative;
+  z-index: 2;
+}
+
+.modern-slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  background: var(--slider-thumb);
+  border: 2px solid white;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: var(--shadow-md);
+  transition: all 0.2s ease;
+}
+
+.modern-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+  box-shadow: var(--shadow-lg);
+}
+
+.modern-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  background: var(--slider-thumb);
+  border: 2px solid white;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: var(--shadow-md);
+  transition: all 0.2s ease;
+}
+
+.modern-slider::-moz-range-thumb:hover {
+  transform: scale(1.1);
+  box-shadow: var(--shadow-lg);
+}
+
+.slider-track {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: var(--slider-track);
+  border-radius: 2px;
+  transform: translateY(-50%);
+  overflow: hidden;
+  z-index: 1;
+}
+
+.slider-fill {
+  height: 100%;
+  background: var(--btn-primary);
+  border-radius: 2px;
+  transition: width 0.1s ease;
+}
+
+.slider-ticks {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  position: relative;
+  margin-top: 8px;
+}
+
+.slider-tick {
+  font-size: 10px;
+  color: var(--text-secondary);
+  position: relative;
+  text-align: center;
+  flex: 1;
+}
+
+.slider-tick:first-child {
+  text-align: left;
+  transform: translateX(0);
+}
+
+.slider-tick:last-child {
+  text-align: right;
+  transform: translateX(0);
+}
+
+.slider-tick:not(:first-child):not(:last-child) {
+  text-align: center;
+}
+
+.slider-tick::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  width: 1px;
+  height: 4px;
+  background-color: var(--border-primary);
+  transform: translateX(-50%);
+}
+
+.slider-tick:first-child::before {
+  left: 0;
+  transform: translateX(0);
+}
+
+.slider-tick:last-child::before {
+  left: auto;
+  right: 0;
+  transform: translateX(0);
+}
+
+.input-container {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.value-input {
+  width: 50px;
+  padding: 4px 6px;
+  border: 1px solid var(--border-primary);
+  border-radius: 4px;
+  background-color: var(--input-bg);
+  color: var(--text-primary);
+  font-size: 12px;
+  text-align: center;
+}
+
+.value-input:focus {
+  outline: none;
+  border-color: var(--btn-primary);
+  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.1);
+}
+
+.input-suffix {
+  font-size: 11px;
+  color: var(--text-secondary);
+  min-width: 16px;
+}
+
+.toolbar-slider {
+  width: 100%;
+  height: 4px;
+  background: var(--slider-track);
+  outline: none;
+  border-radius: 2px;
+  appearance: none;
+  position: relative;
+}
+
+/* Slider with tick marks */
+.toolbar-slider::-webkit-slider-runnable-track {
+  width: 100%;
+  height: 4px;
+  background: var(--slider-track);
+  border-radius: 2px;
+}
+
+.toolbar-slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  background: var(--slider-thumb);
+  cursor: pointer;
+  border-radius: 50%;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  z-index: 2;
+}
+
+.toolbar-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  background: var(--slider-thumb);
+  cursor: pointer;
+  border-radius: 50%;
+  border: none;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  z-index: 2;
+}
+
+/* Scale slider specific styles */
+.toolbar-slider.scale-slider {
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    transparent 9%,
+    var(--border-primary) 10%,
+    var(--border-primary) 11%,
+    transparent 12%,
+    transparent 19%,
+    var(--border-primary) 20%,
+    var(--border-primary) 21%,
+    transparent 22%,
+    transparent 29%,
+    var(--border-primary) 30%,
+    var(--border-primary) 31%,
+    transparent 32%,
+    transparent 39%,
+    var(--border-primary) 40%,
+    var(--border-primary) 41%,
+    transparent 42%,
+    transparent 49%,
+    var(--border-primary) 50%,
+    var(--border-primary) 51%,
+    transparent 52%,
+    transparent 59%,
+    var(--border-primary) 60%,
+    var(--border-primary) 61%,
+    transparent 62%,
+    transparent 69%,
+    var(--border-primary) 70%,
+    var(--border-primary) 71%,
+    transparent 72%,
+    transparent 79%,
+    var(--border-primary) 80%,
+    var(--border-primary) 81%,
+    transparent 82%,
+    transparent 89%,
+    var(--border-primary) 90%,
+    var(--border-primary) 91%,
+    transparent 92%,
+    transparent 99%,
+    var(--border-primary) 100%
+  );
+}
+
+/* Rotation slider specific styles */
+.toolbar-slider.rotation-slider {
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    transparent 9%,
+    var(--border-primary) 10%,
+    var(--border-primary) 11%,
+    transparent 12%,
+    transparent 19%,
+    var(--border-primary) 20%,
+    var(--border-primary) 21%,
+    transparent 22%,
+    transparent 29%,
+    var(--border-primary) 30%,
+    var(--border-primary) 31%,
+    transparent 32%,
+    transparent 39%,
+    var(--border-primary) 40%,
+    var(--border-primary) 41%,
+    transparent 42%,
+    transparent 49%,
+    var(--border-primary) 50%,
+    var(--border-primary) 51%,
+    transparent 52%,
+    transparent 59%,
+    var(--border-primary) 60%,
+    var(--border-primary) 61%,
+    transparent 62%,
+    transparent 69%,
+    var(--border-primary) 70%,
+    var(--border-primary) 71%,
+    transparent 72%,
+    transparent 79%,
+    var(--border-primary) 80%,
+    var(--border-primary) 81%,
+    transparent 82%,
+    transparent 89%,
+    var(--border-primary) 90%,
+    var(--border-primary) 91%,
+    transparent 92%,
+    transparent 99%,
+    var(--border-primary) 100%
+  );
+}
+
 /* 主题按钮特殊样式 */
 .toolbar-btn.theme-btn {
   position: relative;
@@ -542,6 +850,24 @@
 .crop-cancel:hover {
   background-color: var(--btn-danger-hover);
   transform: translateY(-1px);
+}
+
+/* Bottom Toolbar */
+.bottom-toolbar {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background-color: var(--toolbar-bg);
+  border-radius: 12px;
+  padding: 16px 24px;
+  z-index: 100;
+  box-shadow: var(--shadow-md);
+  user-select: none;
+  backdrop-filter: blur(10px);
 }
 
 /* Bottom controls */
