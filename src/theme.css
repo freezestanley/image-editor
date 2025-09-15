@@ -1,0 +1,184 @@
+/* 主题配色方案 - CSS 变量定义 */
+
+/* 默认白色主题 */
+:root {
+  /* 主要背景色 */
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8f9fa;
+  --bg-tertiary: #e9ecef;
+
+  /* 侧边栏和工具栏 */
+  --sidebar-bg: #f1f3f4;
+  --sidebar-hover: #e8eaed;
+  --sidebar-active: #007aff;
+  --toolbar-bg: rgba(255, 255, 255, 0.95);
+
+  /* 文字颜色 */
+  --text-primary: #000000;
+  --text-secondary: #333333;
+  --text-muted: #666666;
+  --text-light: #999999;
+
+  /* 边框颜色 */
+  --border-primary: #dee2e6;
+  --border-secondary: #e9ecef;
+  --border-focus: #007aff;
+
+  /* 按钮颜色 */
+  --btn-primary: #007aff;
+  --btn-primary-hover: #0056b3;
+  --btn-secondary: #6c757d;
+  --btn-secondary-hover: #5a6268;
+  --btn-success: #28a745;
+  --btn-success-hover: #218838;
+  --btn-danger: #dc3545;
+  --btn-danger-hover: #c82333;
+  --btn-warning: #ffc107;
+  --btn-warning-hover: #e0a800;
+
+  /* 面板和控件 */
+  --panel-bg: rgba(255, 255, 255, 0.95);
+  --panel-shadow: rgba(0, 0, 0, 0.15);
+  --control-bg: #ffffff;
+  --control-border: #ced4da;
+  --control-focus: #80bdff;
+
+  /* 输入框和滑块 */
+  --input-bg: #ffffff;
+  --input-border: #ced4da;
+  --input-focus: #007aff;
+  --slider-track: #ddd;
+  --slider-thumb: #007aff;
+
+  /* 状态颜色 */
+  --success: #28a745;
+  --warning: #ffc107;
+  --danger: #dc3545;
+  --info: #17a2b8;
+
+  /* 阴影效果 */
+  --shadow-sm: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+  --shadow-md: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 4px 20px rgba(0, 0, 0, 0.15);
+
+  /* 遮罩层 */
+  --overlay: rgba(0, 0, 0, 0.5);
+  --modal-backdrop: rgba(0, 0, 0, 0.7);
+}
+
+/* 深色主题（备用） */
+[data-theme="dark"] {
+  /* 主要背景色 */
+  --bg-primary: #1a1a1c;
+  --bg-secondary: #2c2c2e;
+  --bg-tertiary: #3a3a3c;
+
+  /* 侧边栏和工具栏 */
+  --sidebar-bg: #1c1c1e;
+  --sidebar-hover: #3a3a3c;
+  --sidebar-active: #007aff;
+  --toolbar-bg: rgba(28, 28, 30, 0.95);
+
+  /* 文字颜色 */
+  --text-primary: #ffffff;
+  --text-secondary: #e5e5e7;
+  --text-muted: #8e8e93;
+  --text-light: #636366;
+
+  /* 边框颜色 */
+  --border-primary: #38383a;
+  --border-secondary: #48484a;
+  --border-focus: #007aff;
+
+  /* 按钮颜色 */
+  --btn-primary: #007aff;
+  --btn-primary-hover: #0056b3;
+  --btn-secondary: #8e8e93;
+  --btn-secondary-hover: #636366;
+  --btn-success: #34c759;
+  --btn-success-hover: #28a745;
+  --btn-danger: #ff3b30;
+  --btn-danger-hover: #dc3545;
+  --btn-warning: #ffcc00;
+  --btn-warning-hover: #e6b800;
+
+  /* 面板和控件 */
+  --panel-bg: rgba(28, 28, 30, 0.95);
+  --panel-shadow: rgba(0, 0, 0, 0.3);
+  --control-bg: #3a3a3c;
+  --control-border: #555;
+  --control-focus: #007aff;
+
+  /* 输入框和滑块 */
+  --input-bg: #3a3a3c;
+  --input-border: #555;
+  --input-focus: #007aff;
+  --slider-track: #3a3a3c;
+  --slider-thumb: #ffffff;
+
+  /* 状态颜色 */
+  --success: #34c759;
+  --warning: #ffcc00;
+  --danger: #ff3b30;
+  --info: #5ac8fa;
+
+  /* 阴影效果 */
+  --shadow-sm: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.15);
+  --shadow-md: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.2);
+  --shadow-lg: 0 4px 20px rgba(0, 0, 0, 0.3);
+
+  /* 遮罩层 */
+  --overlay: rgba(0, 0, 0, 0.7);
+  --modal-backdrop: rgba(0, 0, 0, 0.8);
+}
+
+/* 蓝色主题（备用） */
+[data-theme="blue"] {
+  /* 主要背景色 */
+  --bg-primary: #f0f4ff;
+  --bg-secondary: #e3ebff;
+  --bg-tertiary: #d6e3ff;
+
+  /* 侧边栏和工具栏 */
+  --sidebar-bg: #e8f0ff;
+  --sidebar-hover: #d4e6ff;
+  --sidebar-active: #0066cc;
+  --toolbar-bg: rgba(240, 244, 255, 0.95);
+
+  /* 按钮颜色 */
+  --btn-primary: #0066cc;
+  --btn-primary-hover: #0052a3;
+
+  /* 其他颜色继承默认主题... */
+}
+
+/* 绿色主题（备用） */
+[data-theme="green"] {
+  /* 主要背景色 */
+  --bg-primary: #f0fff4;
+  --bg-secondary: #e6ffee;
+  --bg-tertiary: #ddfce6;
+
+  /* 侧边栏和工具栏 */
+  --sidebar-bg: #e8f5e8;
+  --sidebar-hover: #d4edda;
+  --sidebar-active: #28a745;
+  --toolbar-bg: rgba(240, 255, 244, 0.95);
+
+  /* 按钮颜色 */
+  --btn-primary: #28a745;
+  --btn-primary-hover: #218838;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  :root {
+    --panel-bg: rgba(255, 255, 255, 0.98);
+    --toolbar-bg: rgba(255, 255, 255, 0.98);
+  }
+
+  [data-theme="dark"] {
+    --panel-bg: rgba(28, 28, 30, 0.98);
+    --toolbar-bg: rgba(28, 28, 30, 0.98);
+  }
+}
