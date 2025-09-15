@@ -1,5 +1,6 @@
 import React from 'react';
 import { DrawingPath } from '../index';
+import Panel from './Panel';
 
 interface DrawPanelProps {
   drawConfig: {
@@ -18,7 +19,7 @@ interface DrawPanelProps {
   onSetDrawOperation: (operation: DrawPanelProps['drawOperation']) => void;
   onUpdateDrawingColor: (drawingId: string, color: string) => void;
   onDeleteSelectedDrawing: () => void;
-  onTogglePanel: (panelName: 'draw') => void;
+  onTogglePanel: (panelName: string) => void;
   onPanelMouseDown: (e: React.MouseEvent, panelName: string) => void;
 }
 
@@ -38,26 +39,16 @@ const DrawPanel: React.FC<DrawPanelProps> = ({
   onPanelMouseDown
 }) => {
   return (
-    <div
+    <Panel
+      title="涂鸦绘画"
+      panelName="draw"
+      panelStates={panelStates}
+      panelPositions={panelPositions}
+      draggingPanel={draggingPanel}
+      onTogglePanel={onTogglePanel}
+      onPanelMouseDown={onPanelMouseDown}
       className="draw-panel"
-      style={{
-        left: `${panelPositions.draw.x}px`,
-        top: `${panelPositions.draw.y}px`
-      }}
     >
-      <div
-        className="panel-header"
-        onClick={() => onTogglePanel('draw')}
-        onMouseDown={(e) => onPanelMouseDown(e, 'draw')}
-        style={{ cursor: draggingPanel === 'draw' ? 'grabbing' : 'grab' }}
-      >
-        <h3>涂鸦绘画</h3>
-        <button className="panel-toggle">
-          {panelStates.draw ? '▼' : '▶'}
-        </button>
-      </div>
-      {panelStates.draw && (
-        <div className="draw-panel-content">
           <div className="draw-controls">
             <div className="draw-group">
               <label>操作模式</label>
@@ -155,9 +146,7 @@ const DrawPanel: React.FC<DrawPanelProps> = ({
             )}
           </div>
           <p className="tip">按住鼠标在画布上绘画</p>
-        </div>
-      )}
-    </div>
+        </Panel>
   );
 };
 

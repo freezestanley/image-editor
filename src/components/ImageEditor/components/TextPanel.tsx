@@ -1,5 +1,6 @@
 import React from 'react';
 import { TextElement } from '../index';
+import Panel from './Panel';
 
 interface TextPanelProps {
   editingText: TextElement | null;
@@ -24,7 +25,7 @@ interface TextPanelProps {
   onUpdateTextElement: (updatedText: TextElement) => void;
   onDeleteSelectedText: () => void;
   onSetTextConfig: (config: Partial<TextPanelProps['textConfig']>) => void;
-  onTogglePanel: (panelName: 'text') => void;
+  onTogglePanel: (panelName: string) => void;
   onPanelMouseDown: (e: React.MouseEvent, panelName: string) => void;
 }
 
@@ -41,26 +42,16 @@ const TextPanel: React.FC<TextPanelProps> = ({
   onPanelMouseDown
 }) => {
   return (
-    <div
+    <Panel
+      title="文字编辑"
+      panelName="text"
+      panelStates={panelStates}
+      panelPositions={panelPositions}
+      draggingPanel={draggingPanel}
+      onTogglePanel={onTogglePanel}
+      onPanelMouseDown={onPanelMouseDown}
       className="text-panel"
-      style={{
-        left: `${panelPositions.text.x}px`,
-        top: `${panelPositions.text.y}px`
-      }}
     >
-      <div
-        className="panel-header"
-        onClick={() => onTogglePanel('text')}
-        onMouseDown={(e) => onPanelMouseDown(e, 'text')}
-        style={{ cursor: draggingPanel === 'text' ? 'grabbing' : 'grab' }}
-      >
-        <h3>文字编辑</h3>
-        <button className="panel-toggle">
-          {panelStates.text ? '▼' : '▶'}
-        </button>
-      </div>
-      {panelStates.text && (
-        <div className="text-panel-content">
           <div className="text-controls">
             {editingText ? (
               <>
@@ -280,9 +271,7 @@ const TextPanel: React.FC<TextPanelProps> = ({
               </>
             )}
           </div>
-        </div>
-      )}
-    </div>
+        </Panel>
   );
 };
 

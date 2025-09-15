@@ -1,5 +1,6 @@
 import React from 'react';
 import { Filter } from '../index';
+import Panel from './Panel';
 
 interface FilterPanelProps {
   filter: Filter;
@@ -9,7 +10,7 @@ interface FilterPanelProps {
   onUpdateFilter: (key: keyof Filter, value: any) => void;
   onUpdateDropShadow: (subKey: keyof Filter['dropShadow'], value: any) => void;
   onUpdateVignette: (subKey: keyof Filter['vignette'], value: any) => void;
-  onTogglePanel: (panelName: 'filter') => void;
+  onTogglePanel: (panelName: string) => void;
   onPanelMouseDown: (e: React.MouseEvent, panelName: string) => void;
   getFilterName: (key: keyof Filter) => string;
   getDropShadowName: (subKey: keyof Filter['dropShadow']) => string;
@@ -31,26 +32,16 @@ const FilterPanel: React.FC<FilterPanelProps> = ({
   getVignetteName
 }) => {
   return (
-    <div
+    <Panel
+      title="滤镜调整"
+      panelName="filter"
+      panelStates={panelStates}
+      panelPositions={panelPositions}
+      draggingPanel={draggingPanel}
+      onTogglePanel={onTogglePanel}
+      onPanelMouseDown={onPanelMouseDown}
       className="filter-panel"
-      style={{
-        left: `${panelPositions.filter.x}px`,
-        top: `${panelPositions.filter.y}px`
-      }}
     >
-      <div
-        className="panel-header"
-        onClick={() => onTogglePanel('filter')}
-        onMouseDown={(e) => onPanelMouseDown(e, 'filter')}
-        style={{ cursor: draggingPanel === 'filter' ? 'grabbing' : 'grab' }}
-      >
-        <h3>滤镜调整</h3>
-        <button className="panel-toggle">
-          {panelStates.filter ? '▼' : '▶'}
-        </button>
-      </div>
-      {panelStates.filter && (
-        <div className="filter-panel-content">
           <div className="filter-controls">
             <div className="filter-group">
               <label>亮度</label>
@@ -333,9 +324,7 @@ const FilterPanel: React.FC<FilterPanelProps> = ({
               )}
             </div>
           </div>
-        </div>
-      )}
-    </div>
+    </Panel>
   );
 };
 

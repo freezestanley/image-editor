@@ -273,7 +273,8 @@ const ImageEditor: React.FC<ImageEditorProps> = ({
     filter: { x: 20, y: 80 },
     text: { x: 20, y: 80 },
     draw: { x: 20, y: 80 },
-    crop: { x: 20, y: 80 }
+    crop: { x: 20, y: 80 },
+    history: { x: 20, y: 80 }
   });
   const [draggingPanel, setDraggingPanel] = useState<string | null>(null);
   const [panelDragStart, setPanelDragStart] = useState({ x: 0, y: 0 });
@@ -765,7 +766,7 @@ const ImageEditor: React.FC<ImageEditorProps> = ({
   };
 
   const handleMouseUp = () => {
-    if (mouseDownPos && !isDragging && !isDrawing && !isDraggingText) {
+    if (mouseDownPos && !isDragging) {
       const canvas = canvasRef.current;
       if (canvas) {
         const ctx = canvas.getContext('2d');
@@ -1185,10 +1186,8 @@ const ImageEditor: React.FC<ImageEditorProps> = ({
       const panelWidth = 280;
       const panelHeight = 400;
 
-      const newX = Math.max(0, Math.min(window.innerWidth - panelWidth, currentPanel.x - deltaX));
+      const newX = Math.max(0, Math.min(window.innerWidth - panelWidth, currentPanel.x + deltaX));
       const newY = Math.max(0, Math.min(window.innerHeight - panelHeight, currentPanel.y + deltaY));
-      console.log(window.innerWidth, panelWidth, currentPanel.x, deltaX)
-      console.log(newX)
 
       return {
         ...prev,
@@ -1206,8 +1205,11 @@ const ImageEditor: React.FC<ImageEditorProps> = ({
     setDraggingPanel(null);
   };
 
-  const togglePanel = (panelName: keyof typeof panelStates) => {
-    setPanelStates(prev => ({ ...prev, [panelName]: !prev[panelName] }));
+  const togglePanel = (panelName: string) => {
+    setPanelStates(prev => ({
+      ...prev,
+      [panelName]: panelName in prev ? !prev[panelName as keyof typeof prev] : false
+    }));
   };
 
   const setCropAspectRatio = (ratio: string) => {
@@ -1449,9 +1451,12 @@ const ImageEditor: React.FC<ImageEditorProps> = ({
         history={history}
         historyIndex={historyIndex}
         panelStates={panelStates}
+        panelPositions={panelPositions}
+        draggingPanel={draggingPanel}
         onHistoryItemClick={handleHistoryItemClick}
         onClearHistory={clearHistory}
         onTogglePanel={togglePanel}
+        onPanelMouseDown={handlePanelMouseDown}
       />
 
       <BottomToolbar

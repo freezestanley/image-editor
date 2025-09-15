@@ -887,10 +887,8 @@
   user-select: none;
 }
 
-/* Filter Panel */
-.filter-panel,
-.text-panel,
-.draw-panel {
+/* Panel Base Styles */
+.panel {
   position: absolute;
   right: 20px;
   top: 80px;
@@ -898,12 +896,18 @@
   background-color: var(--panel-bg);
   border: 1px solid var(--border-primary);
   border-radius: 12px;
-  padding: 20px;
   z-index: 100;
   max-height: 70vh;
-  overflow-y: auto;
+  overflow: hidden;
   box-shadow: var(--shadow-lg);
   user-select: none;
+}
+
+/* Filter Panel */
+.filter-panel,
+.text-panel,
+.draw-panel {
+  padding: 20px;
 }
 
 .filter-panel-content h3,
@@ -1344,6 +1348,13 @@
 .crop-action-btn:hover {
   background-color: var(--btn-primary);
   color: white;
+}
+
+/* Panel Content */
+.panel-content {
+  padding: 20px;
+  max-height: 60vh;
+  overflow-y: auto;
 }
 
 /* Panel Headers for Collapsible Functionality */
