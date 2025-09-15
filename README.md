@@ -1,46 +1,171 @@
-# Getting Started with Create React App
+# React 图片编辑器组件
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+这是一个功能完整的React图片编辑器组件，提供了丰富的图片编辑功能。
 
-## Available Scripts
+## 功能特性
 
-In the project directory, you can run:
+### 基础操作
+- ✅ **图片缩放** - 支持0.1x到3x的缩放
+- ✅ **图片旋转** - 支持-180°到180°的旋转
+- ✅ **图片变形** - 支持X轴和Y轴的倾斜变换
+- ✅ **图片平移** - 支持图片位置调整
 
-### `npm start`
+### 滤镜效果
+- ✅ **模糊效果** - 基于context-filter-polyfill实现
+- ✅ **亮度调节** - 0-200%范围调节
+- ✅ **对比度调节** - 0-200%范围调节
+- ✅ **饱和度调节** - 0-200%范围调节
+- ✅ **深褐色效果** - 0-100%范围调节
+- ✅ **灰度效果** - 0-100%范围调节
+- ✅ **色相旋转** - -360°到360°调节
+- ✅ **反色效果** - 0-100%范围调节
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+### 文字功能
+- ✅ **文字添加** - 点击canvas添加文字
+- ✅ **字体选择** - 支持Arial、Times New Roman、Helvetica、Georgia
+- ✅ **字体大小** - 8px到72px可调
+- ✅ **字体颜色** - 支持颜色选择器
+- ✅ **文字样式** - 支持粗体、斜体、下划线
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+### 绘画功能
+- ✅ **多种笔刷** - 支持画笔、铅笔、马克笔、橡皮擦
+- ✅ **笔触大小** - 1px到50px可调
+- ✅ **颜色选择** - 支持任意颜色选择
+- ✅ **实时绘制** - 流畅的绘制体验
 
-### `npm test`
+### 历史管理
+- ✅ **撤销功能** - 支持操作撤销
+- ✅ **重做功能** - 支持操作重做
+- ✅ **历史记录** - 自动保存操作历史
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### 导出功能
+- ✅ **图片导出** - 支持PNG格式导出
+- ✅ **自定义保存** - 支持自定义保存回调
 
-### `npm run build`
+## 安装
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```bash
+npm install context-filter-polyfill
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## 使用方法
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### 基础使用
 
-### `npm run eject`
+```tsx
+import React from 'react';
+import ImageEditor from './components/ImageEditor';
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+function App() {
+  const handleSave = (imageData: string) => {
+    console.log('Saved image:', imageData);
+    // 在这里处理保存的图片数据
+  };
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+  return (
+    <ImageEditor 
+      imageSrc="https://example.com/image.jpg"
+      width={800}
+      height={600}
+      onSave={handleSave}
+    />
+  );
+}
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+### Props 属性
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+```tsx
+interface ImageEditorProps {
+  imageSrc: string;      // 图片源地址
+  width?: number;        // 画布宽度，默认800
+  height?: number;       // 画布高度，默认600
+  onSave?: (imageData: string) => void; // 保存回调函数
+}
+```
 
-## Learn More
+## 组件结构
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+```
+src/
+├── components/
+│   ├── ImageEditor.tsx     # 主编辑器组件
+│   └── ImageEditor.css     # 样式文件
+├── App.tsx                 # 示例应用
+└── App.css                # 应用样式
+```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## 主要功能组件
+
+### 工具栏
+- **选择工具** - 用于选择和操作元素
+- **文字工具** - 用于添加文字
+- **绘画工具** - 用于手绘涂鸦
+
+### 变换控制
+- **缩放滑块** - 控制图片缩放比例
+- **旋转滑块** - 控制图片旋转角度
+- **倾斜控制** - 控制X轴和Y轴倾斜
+
+### 滤镜控制
+- **模糊强度** - 控制模糊程度
+- **亮度/对比度** - 调节图片明暗和对比度
+- **颜色效果** - 饱和度、色相、反色等
+
+### 文字设置
+- **字体配置** - 字体、大小、颜色选择
+- **样式选项** - 粗体、斜体、下划线
+
+### 绘画设置
+- **笔刷选择** - 不同类型的绘画工具
+- **画笔属性** - 大小和颜色配置
+
+## 技术实现
+
+- **React + TypeScript** - 现代React开发
+- **Canvas API** - 图片处理和绘制
+- **context-filter-polyfill** - 滤镜效果实现
+- **CSS3** - 现代化UI设计
+- **文件读取API** - 图片上传处理
+
+## 启动项目
+
+```bash
+# 安装依赖
+npm install
+
+# 启动开发服务器
+npm start
+
+# 构建生产版本
+npm run build
+```
+
+## 浏览器兼容性
+
+- Chrome 60+
+- Firefox 60+
+- Safari 12+
+- Edge 79+
+
+## 使用示例
+
+1. **图片上传** - 支持本地图片上传或选择示例图片
+2. **基本编辑** - 使用变换工具调整图片
+3. **滤镜应用** - 使用滤镜面板添加效果
+4. **文字添加** - 切换到文字工具，点击画布添加文字
+5. **手绘涂鸦** - 切换到绘画工具，在画布上绘制
+6. **撤销重做** - 使用历史控制按钮
+7. **导出保存** - 点击导出按钮保存图片
+
+## 注意事项
+
+- 图片需要支持CORS跨域访问
+- 大图片可能影响性能，建议使用合适尺寸
+- 滤镜效果需要现代浏览器支持
+- 移动端触摸事件暂未完全支持
+
+## 贡献
+
+欢迎提交Issue和Pull Request来改进这个组件！
+# image-editor
