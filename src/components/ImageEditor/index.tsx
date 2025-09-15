@@ -621,9 +621,9 @@ const ImageEditor: React.FC<ImageEditorProps> = ({
     }
 
     return x >= textX - padding &&
-           x <= textX + textWidth + padding &&
-           y >= text.y - textHeight - padding &&
-           y <= text.y + padding;
+      x <= textX + textWidth + padding &&
+      y >= text.y - textHeight - padding &&
+      y <= text.y + padding;
   };
 
   const handleMouseDown = (e: React.MouseEvent<HTMLCanvasElement>) => {
@@ -1175,16 +1175,20 @@ const ImageEditor: React.FC<ImageEditorProps> = ({
   const handlePanelMouseMove = (e: React.MouseEvent) => {
     if (!draggingPanel) return;
 
-    const deltaX = e.clientX - panelDragStart.x;
-    const deltaY = e.clientY - panelDragStart.y;
+    const currentX = e.clientX;
+    const currentY = e.clientY;
+    const deltaX = currentX - panelDragStart.x;
+    const deltaY = currentY - panelDragStart.y;
 
     setPanelPositions(prev => {
       const currentPanel = prev[draggingPanel as keyof typeof prev];
       const panelWidth = 280;
       const panelHeight = 400;
 
-      const newX = Math.max(0, Math.min(window.innerWidth - panelWidth, currentPanel.x + deltaX));
+      const newX = Math.max(0, Math.min(window.innerWidth - panelWidth, currentPanel.x - deltaX));
       const newY = Math.max(0, Math.min(window.innerHeight - panelHeight, currentPanel.y + deltaY));
+      console.log(window.innerWidth, panelWidth, currentPanel.x, deltaX)
+      console.log(newX)
 
       return {
         ...prev,
@@ -1195,7 +1199,7 @@ const ImageEditor: React.FC<ImageEditorProps> = ({
       };
     });
 
-    setPanelDragStart({ x: e.clientX, y: e.clientY });
+    setPanelDragStart({ x: currentX, y: currentY });
   };
 
   const handlePanelMouseUp = () => {
@@ -1438,7 +1442,7 @@ const ImageEditor: React.FC<ImageEditorProps> = ({
           onDeleteSelectedDrawing={deleteSelectedDrawing}
           onTogglePanel={togglePanel}
           onPanelMouseDown={handlePanelMouseDown}
-          />
+        />
       )}
 
       <HistoryPanel
